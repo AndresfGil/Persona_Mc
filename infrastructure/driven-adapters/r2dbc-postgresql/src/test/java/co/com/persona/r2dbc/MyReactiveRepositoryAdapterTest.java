@@ -19,10 +19,10 @@ class MyReactiveRepositoryAdapterTest {
     // TODO: change four you own tests
 
     @InjectMocks
-    MyReactiveRepositoryAdapter repositoryAdapter;
+    PersonaRepositoryAdapter repositoryAdapter;
 
     @Mock
-    MyReactiveRepository repository;
+    PersonaReactiveRepository repository;
 
     @Mock
     ObjectMapper mapper;

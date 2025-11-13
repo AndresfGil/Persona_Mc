@@ -1,5 +1,6 @@
 package co.com.persona.api;
 
+import co.com.persona.api.docs.PersonaControllerDocs;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.function.server.RouterFunction;
@@ -10,11 +11,12 @@ import static org.springframework.web.reactive.function.server.RequestPredicates
 import static org.springframework.web.reactive.function.server.RouterFunctions.route;
 
 @Configuration
-public class RouterRest {
+public class RouterRest implements PersonaControllerDocs {
+
     @Bean
-    public RouterFunction<ServerResponse> routerFunction(Handler handler) {
-        return route(GET("/api/usecase/path"), handler::listenGETUseCase)
-                .andRoute(POST("/api/usecase/otherpath"), handler::listenPOSTUseCase)
-                .and(route(GET("/api/otherusercase/path"), handler::listenGETOtherUseCase));
+    @Override
+    public RouterFunction<ServerResponse> routerFunction(PersonaHandler handler) {
+        return route(POST("/api/persona"), handler::listenGuardarPersona)
+                .andRoute(GET("/api/persona/{id}"), handler::listenObtenerPersonaPorId);
     }
 }
